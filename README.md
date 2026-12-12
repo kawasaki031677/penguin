@@ -35,6 +35,7 @@ penguin
 penguin --run
 penguin --dance
 penguin --fly
+penguin --sleep
 ```
 
 ### Help and Version
