@@ -11,7 +11,7 @@
 
 #include "options.h"
 
-#define VERSION "0.1.4"
+#define VERSION "0.1.5"
 #define PENGUIN_HEIGHT 5
 #define PENGUIN_WIDTH 9
 #define FRAME_COUNT 2
@@ -28,6 +28,10 @@ static int has_previous_frame = 0;
 static const char *frames[FRAME_COUNT][PENGUIN_HEIGHT] = {
     {"   _~_", "  (o o)", " /  V  \\", "/(  _  )\\", "  ^^ ^^"},
     {"  _~_", " (o o)", "/  V  \\", "\\(  _  )/", " ^^  ^^"}
+};
+
+static const char *sleep_frames[PENGUIN_HEIGHT] = {
+    "   _~_", "  (- -)", " /  V  \\", "/(  _  )\\", "  ^^ ^^"
 };
 
 static void write_sequence(const char *sequence) {
@@ -48,7 +52,8 @@ static void show_help(void) {
          "  -v, --version    Show version\n"
          "      --dance      Make the penguin dance\n"
          "      --run        Make the penguin run\n"
-         "      --fly        Make the penguin fly");
+         "      --fly        Make the penguin fly\n"
+         "      --sleep      Make the penguin sleep");
 }
 
 static void show_penguin(void) {
@@ -215,6 +220,35 @@ static void fly(void) {
     finish_animation();
 }
 
+static void sleep_penguin(void) {
+    int frame;
+    int row;
+
+    if (!start_animation()) {
+        return;
+    }
+    for (frame = 0; frame < 12 && !interrupted; frame++) {
+        int x = (terminal_width - PENGUIN_WIDTH) / 2;
+        int y = (terminal_height - PENGUIN_HEIGHT) / 2;
+
+        terminal_size();
+        erase_frame();
+        x = (terminal_width - PENGUIN_WIDTH) / 2;
+        y = (terminal_height - PENGUIN_HEIGHT) / 2;
+        for (row = 0; row < PENGUIN_HEIGHT; row++) {
+            draw_visible_line(sleep_frames[row], x, y + row);
+        }
+        draw_visible_line(frame % 2 == 0 ? "Z" : "z", x + PENGUIN_WIDTH - 2,
+                          y - 1);
+        has_previous_frame = 1;
+        old_x = x;
+        old_y = y;
+        fflush(stdout);
+        pause_frame();
+    }
+    finish_animation();
+}
+
 int main(int argc, char **argv) {
     const char *option = argc > 1 ? argv[1] : "";
     PenguinOption parsed_option = parse_option(option);
@@ -234,6 +268,8 @@ int main(int argc, char **argv) {
         run_penguin();
     } else if (parsed_option == PENGUIN_OPTION_FLY) {
         fly();
+    } else if (parsed_option == PENGUIN_OPTION_SLEEP) {
+        sleep_penguin();
     } else {
         fprintf(stderr, "penguin: unknown option: %s\n", option);
         fprintf(stderr, "Try 'penguin --help' for more information.\n");

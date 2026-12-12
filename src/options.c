@@ -22,5 +22,8 @@ PenguinOption parse_option(const char *option)
     if (strcmp(option, "--fly") == 0) {
         return PENGUIN_OPTION_FLY;
     }
+    if (strcmp(option, "--sleep") == 0) {
+        return PENGUIN_OPTION_SLEEP;
+    }
     return PENGUIN_OPTION_UNKNOWN;
 }

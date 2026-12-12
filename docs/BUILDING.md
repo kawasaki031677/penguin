@@ -46,6 +46,7 @@ cc -std=c99 -Wall -Wextra -Werror -Isrc \
 ./src/penguin --run
 ./src/penguin --dance
 ./src/penguin --fly
+./src/penguin --sleep
 ```
 
 Interrupt animations with `Ctrl-C` and verify that the cursor and normal terminal screen are restored.

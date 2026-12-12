@@ -33,6 +33,7 @@ static void test_animation_options(void **state)
     assert_int_equal(parse_option("--dance"), PENGUIN_OPTION_DANCE);
     assert_int_equal(parse_option("--run"), PENGUIN_OPTION_RUN);
     assert_int_equal(parse_option("--fly"), PENGUIN_OPTION_FLY);
+    assert_int_equal(parse_option("--sleep"), PENGUIN_OPTION_SLEEP);
 }
 
 static void test_unknown_option(void **state)
